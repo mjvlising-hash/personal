@@ -68,6 +68,32 @@ const messages = [
 
 let messageIndex = 0;
 
+function playAudio() {
+    const audio = document.querySelector('#bg-audio');
+    if (!audio) {
+        return;
+    }
+    audio.play().catch(() => {
+        // Autoplay is likely blocked until the user interacts.
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    playAudio();
+});
+
+document.addEventListener('click', () => {
+    playAudio();
+}, { once: true });
+
+function unlockExperience() {
+    const gate = document.querySelector('#gate');
+    if (gate) {
+        gate.style.display = 'none';
+    }
+    playAudio();
+}
+
 function handleNoClick() {
     const noButton = document.querySelector('.no-button');
     const yesButton = document.querySelector('.yes-button');
